@@ -534,34 +534,34 @@
         "catalogURL": "https://library.kiwix.org/",
         "flavor": "nopic",
         "language": "eng",
-        "metadataURL": "https://lb.download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-08.zim.meta4",
+        "metadataURL": "https://lb.download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-11.zim.meta4",
         "project": "wiktionary",
         "provider": "Kiwix/openZIM",
-        "upstreamID": "f2c2fd4e-dba3-2b22-7318-3190feb051bc",
-        "upstreamUpdatedAt": "2026-08-13T00:00:00Z"
+        "upstreamID": "8e59492d-078b-d4ce-85b5-131b4face96c",
+        "upstreamUpdatedAt": "2026-11-02T00:00:00Z"
       },
       "id": "kiwix-wiktionary-en-all-nopic",
       "license": "Upstream Wikimedia content and media licenses; see archive metadata",
-      "recordCountEstimate": 9129949,
+      "recordCountEstimate": 12309443,
       "release": {
         "compression": "none",
-        "downloadBytes": 9156425592,
-        "downloadURL": "https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-08.zim",
-        "installedBytes": 9156425592,
+        "downloadBytes": 14847562421,
+        "downloadURL": "https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-11.zim",
+        "installedBytes": 14847562421,
         "parts": [],
-        "publishedAt": "2026-08-13T00:00:00Z",
-        "releaseNotes": "Kiwix upstream archive updated 2026-08-13.",
+        "publishedAt": "2026-11-02T00:00:00Z",
+        "releaseNotes": "Kiwix upstream archive updated 2026-11-02.",
         "schemaVersion": 1,
-        "sha256": "5276f63a2e451518ec5b7c4452ca9a4f72fae48991da3fe7ebc47df74bae760a",
-        "version": "2026.08.13"
+        "sha256": "a2909d79f62ae05b644310566d68e766100fe7cdd5a061b0e4f2a585c853b8fb",
+        "version": "2026.11.02"
       },
-      "sourceURL": "https://browse.library.kiwix.org/content/wiktionary_en_all_nopic_2026-08",
+      "sourceURL": "https://browse.library.kiwix.org/content/wiktionary_en_all_nopic_2026-11",
       "storageKind": "zim",
       "summary": "The largest dictionary on the web. Official Kiwix ZIM archive stored for offline knowledge use.",
       "symbolName": "books.vertical.fill",
       "title": "Wiktionary (English)"
     }
   ],
-  "generatedAt": "2026-11-02T16:16:38Z",
+  "generatedAt": "2026-11-09T16:38:44Z",
   "manifestVersion": 1
 }
