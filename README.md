@@ -23,6 +23,7 @@ builds it.
 | `birthday-almanac` | The one per-date fact that cannot be computed (sign, stone, flower, Chinese zodiac and days alive are all computed on device) | 366 | 0.1 MB | 0.04 MB |
 | `world-leaders` | Heads of state and government for every country, by year | 2,817 terms / 347 countries | 0.4 MB | 0.12 MB |
 | `name-meanings` | First and family name etymology | 50,000 | ~6 MB | ~2 MB |
+| `us-given-names` | US given names recorded since 1880, ranked by frequency and reported sex for the app's "did you mean" lists | 117,820 name/sex rows · 105,966 names | 11.5 MB | 5.3 MB |
 | `celebrities` | Notable people: birth/death, partner, residence, notable work | 46,612 | 13.3 MB | 5.8 MB |
 | `on-this-day` | Notable events for every calendar day, 125 years deep | 108,000 | 49 MB | 17.7 MB |
 | `wikipedia-en` | Offline English Wikipedia lead extracts with full-text search | ~6.9 M | multi-GB | multi-GB |
@@ -41,6 +42,7 @@ manifest, and the app displays the attribution on its Data Sources screen.
 | Wikidata | CC0 1.0 | None |
 | Wikipedia | CC BY-SA 4.0 | Attribution + share-alike |
 | Wiktionary | CC BY-SA 4.0 | Attribution + share-alike |
+| US Social Security Administration | Public domain | None (US government work) |
 
 The build code in this repository is MIT. The **data** carries its upstream
 licence, which is why the derived containers are published here rather than
@@ -85,6 +87,16 @@ transform does not re-download gigabytes.
 
 Datasets not rebuilt keep their existing published entry, so refreshing one does
 not retract the others.
+
+Rebuild `us-given-names` locally with the national `names.zip` from the
+[Social Security Administration](https://www.ssa.gov/oact/babynames/limits.html).
+The scheduled rebuild preserves the published copy.
+
+```sh
+python3 builders/build_us_given_names.py --source /path/to/names.zip
+python3 tools/build_catalog.py
+python3 tools/validate_catalog.py
+```
 
 ### Official Kiwix archive pointers
 

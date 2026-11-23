@@ -74,6 +74,7 @@ REQUIRED_TABLES = {
     "celebrities": {"meta", "person", "person_fts"},
     "on-this-day": {"meta", "event"},
     "name-meanings": {"meta", "name"},
+    "us-given-names": {"meta", "given_name"},
     "world-leaders": {"meta", "leader", "country_alias"},
     "birthday-almanac": {"meta", "almanac"},
     "wikipedia-en": {"meta", "article", "article_fts"},

@@ -44,6 +44,7 @@ SCHEMA_VERSIONS = {
     "celebrities": 1,
     "on-this-day": 1,
     "name-meanings": 1,
+    "us-given-names": 1,
     "world-leaders": 1,
     "birthday-almanac": 1,
     "wikipedia-en": 1,

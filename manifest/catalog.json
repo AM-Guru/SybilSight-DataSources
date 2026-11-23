@@ -97,6 +97,30 @@
       "title": "Name Meanings"
     },
     {
+      "attribution": "US Social Security Administration national baby-names data",
+      "bundled": true,
+      "category": "language",
+      "id": "us-given-names",
+      "license": "Public domain",
+      "recordCountEstimate": 117820,
+      "release": {
+        "compression": "gzip",
+        "downloadBytes": 5299322,
+        "downloadURL": "https://raw.githubusercontent.com/AM-Guru/SybilSight-DataSources/main/dist/us-given-names.sqlite3.gz",
+        "installedBytes": 11501568,
+        "parts": [],
+        "publishedAt": "2026-11-23T16:01:41Z",
+        "releaseNotes": "Rebuilt 2026.11.23.",
+        "schemaVersion": 1,
+        "sha256": "ab59ccce7c554e2523028f264fde36c9a84e4ce9041173705744228c5ec106e5",
+        "version": "2026.11.23"
+      },
+      "sourceURL": "https://www.ssa.gov/oact/babynames/limits.html",
+      "summary": "US given names recorded since 1880, ranked by frequency and reported sex in Social Security card applications.",
+      "symbolName": "person.text.rectangle",
+      "title": "US Given Names"
+    },
+    {
       "attribution": "Wikidata P35 / P6 statements",
       "bundled": false,
       "category": "people",
@@ -562,6 +586,6 @@
       "title": "Wiktionary (English)"
     }
   ],
-  "generatedAt": "2026-11-09T16:38:44Z",
+  "generatedAt": "2026-11-23T16:01:41Z",
   "manifestVersion": 1
 }

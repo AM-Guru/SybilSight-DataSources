@@ -1,0 +1,10 @@
+{
+  "compression": "gzip",
+  "datasetId": "us-given-names",
+  "downloadBytes": 5299322,
+  "fileName": "us-given-names.sqlite3.gz",
+  "installedBytes": 11501568,
+  "schemaVersion": 1,
+  "sha256": "ab59ccce7c554e2523028f264fde36c9a84e4ce9041173705744228c5ec106e5",
+  "version": "2026.11.23"
+}

@@ -94,6 +94,16 @@ DESCRIPTORS = {
         "sourceURL": "https://www.wikidata.org/",
         "bundled": False,
     },
+    "us-given-names": {
+        "title": "US Given Names",
+        "summary": "US given names recorded since 1880, ranked by frequency and reported sex in Social Security card applications.",
+        "category": "language",
+        "symbolName": "person.text.rectangle",
+        "attribution": "US Social Security Administration national baby-names data",
+        "license": "Public domain",
+        "sourceURL": "https://www.ssa.gov/oact/babynames/limits.html",
+        "bundled": True,
+    },
     "world-leaders": {
         "title": "World Leaders by Year",
         "summary": "Heads of state and heads of government for every country and year. Transition years name every officeholder.",
@@ -167,7 +177,7 @@ DESCRIPTORS = {
 }
 
 ORDER = [
-    "us-zip-cities", "birthday-almanac", "on-this-day", "name-meanings",
+    "us-zip-cities", "birthday-almanac", "on-this-day", "name-meanings", "us-given-names",
     "world-leaders", "celebrities", "constant-digits",
     "constant-digits-7", "constant-digits-8", "constant-digits-9",
     "wikipedia-en",
@@ -299,6 +309,8 @@ def build() -> None:
         # manifest diff noisy and hides the releases that really changed.
         previous = existing.get(dataset_id)
         if previous and previous["release"].get("sha256") == release["sha256"]:
+            if dataset_id not in counts:
+                entry["recordCountEstimate"] = previous["recordCountEstimate"]
             entry["release"]["publishedAt"] = previous["release"]["publishedAt"]
             entry["release"]["version"] = previous["release"]["version"]
             entry["release"]["releaseNotes"] = previous["release"].get("releaseNotes", "")
