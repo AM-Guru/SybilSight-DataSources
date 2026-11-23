@@ -24,10 +24,13 @@ reading "from {{der|en|gd|...}}" on the glasses is worse than a shorter one.
 
 from __future__ import annotations
 
+import argparse
 import bz2
 import re
+import sqlite3
 import sys
 import xml.etree.ElementTree as ET
+from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -264,6 +267,77 @@ def fetch_bearer_counts() -> dict[str, int]:
         return {}
 
 
+GENERIC_MEANING = re.compile(r"^A (given name|surname) from ")
+
+
+def plain_spelling(name: str) -> bool:
+    """"Joann", not "Jo-Ann", "JoAnn" or "José": the spelling SSA records use."""
+    return name.isascii() and name.isalpha() and name[:1].isupper() and name[1:].islower()
+
+
+def meaning_quality(meaning: str) -> int:
+    """A real etymology beats the template's "A given name from X", which beats a stub."""
+    if GENERIC_MEANING.match(meaning):
+        return 1
+    return 2 if len(meaning) >= 12 else 0
+
+
+def collapse_spellings(records: list[dict]) -> list[dict]:
+    """One entry per name key and part.
+
+    Wiktionary has a page per spelling, so "Jo-Ann", "JoAnn" and "Joann", or
+    "José" and "Jose", arrive as separate names. They differ only in
+    punctuation, accents or capitals, so they share a name key and are the same
+    name when spoken. Keep the plain spelling and the most informative meaning,
+    note the other spellings, and call the gender "Unisex" when the spellings
+    disagree.
+    """
+    groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for record in records:
+        groups[(record["name_key"], record["part"])].append(record)
+    collapsed: list[dict] = []
+    merged = 0
+    for group in groups.values():
+        if len(group) == 1:
+            collapsed.append(group[0])
+            continue
+        merged += len(group) - 1
+        spelling = max(group, key=lambda r: (plain_spelling(r["name"]), r["rank"], -len(r["name"])))["name"]
+        sense = max(group, key=lambda r: (meaning_quality(r["meaning"]), r["rank"], len(r["meaning"])))
+        genders = {r["gender"] for r in group if r["gender"]}
+        origins: list[str] = []
+        for record in [sense, *group]:
+            for origin in (record["origin"] or "").split(","):
+                if origin.strip() and origin.strip() not in origins:
+                    origins.append(origin.strip())
+        others = sorted({r["name"] for r in group} - {spelling})
+        notes = " ".join(n for n in [sense["notes"], f"Also spelled {', '.join(others)}."] if n)
+        collapsed.append({
+            **sense,
+            "qid": f"{spelling}#{sense['part']}",
+            "name": spelling,
+            "origin": ",".join(origins),
+            "gender": (genders.pop() if len(genders) == 1 else "Unisex") if genders else "",
+            "notes": notes,
+            "rank": max(r["rank"] for r in group),
+        })
+    log(f"merged {merged:,} spelling variants into {len(collapsed):,} names")
+    collapsed.sort(key=lambda r: (-r["rank"], r["name"]))
+    return collapsed
+
+
+def read_existing(path: Path) -> list[dict]:
+    """Records from an already built name-meanings file, to re-apply the
+    clean-up without downloading the Wiktionary dump again."""
+    connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    connection.row_factory = sqlite3.Row
+    try:
+        return [dict(row) for row in connection.execute(
+            "SELECT qid, name, name_key, part, meaning, origin, gender, notes, rank FROM name")]
+    finally:
+        connection.close()
+
+
 def build() -> None:
     dump = download(DUMP_URL, "enwiktionary-latest-pages-articles.xml.bz2")
     counts = fetch_bearer_counts()
@@ -322,13 +396,16 @@ def build() -> None:
     if not records:
         raise SystemExit("no name senses parsed — refusing to publish an empty dataset")
 
-    records.sort(key=lambda r: (-r["rank"], r["name"]))
+    records = collapse_spellings(records)
     records = records[:TARGET_COUNT]
     log(
         f"{len(records):,} senses retained "
         f"({len({r['name_key'] for r in records}):,} distinct keys) from {scanned:,} pages"
     )
+    write_dataset(records)
 
+
+def write_dataset(records: list[dict]) -> None:
     with new_container(DATASET_ID) as connection:
         connection.executescript(
             """
@@ -365,5 +442,16 @@ def build() -> None:
     package(DATASET_ID, compression="gzip")
 
 
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--from-existing", type=Path, metavar="SQLITE3",
+                        help="re-apply the clean-up to a built name-meanings file instead of rebuilding from the dump")
+    args = parser.parse_args()
+    if args.from_existing:
+        write_dataset(collapse_spellings(read_existing(args.from_existing.expanduser())))
+    else:
+        build()
+
+
 if __name__ == "__main__":
-    build()
+    main()

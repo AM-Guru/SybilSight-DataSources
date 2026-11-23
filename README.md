@@ -22,7 +22,7 @@ builds it.
 | `us-zip-cities` | Every US ZIP code → its place, county, state, time zone, and the largest city nearby | 41,488 | 6.3 MB | 1.9 MB |
 | `birthday-almanac` | The one per-date fact that cannot be computed (sign, stone, flower, Chinese zodiac and days alive are all computed on device) | 366 | 0.1 MB | 0.04 MB |
 | `world-leaders` | Heads of state and government for every country, by year | 2,817 terms / 347 countries | 0.4 MB | 0.12 MB |
-| `name-meanings` | First and family name etymology | 50,000 | ~6 MB | ~2 MB |
+| `name-meanings` | First and family name etymology | 37,018 | 6.5 MB | 2.3 MB |
 | `us-given-names` | US given names recorded since 1880, ranked by frequency and reported sex for the app's "did you mean" lists | 117,820 name/sex rows · 105,966 names | 11.5 MB | 5.3 MB |
 | `celebrities` | Notable people: birth/death, partner, residence, notable work | 46,612 | 13.3 MB | 5.8 MB |
 | `on-this-day` | Notable events for every calendar day, 125 years deep | 108,000 | 49 MB | 17.7 MB |

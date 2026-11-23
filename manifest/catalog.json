@@ -73,26 +73,26 @@
       "title": "This Day in History"
     },
     {
-      "attribution": "Wikidata given-name and family-name items",
-      "bundled": false,
+      "attribution": "English Wiktionary name entries, ranked by Wikidata bearer counts",
+      "bundled": true,
       "category": "language",
       "id": "name-meanings",
-      "license": "CC0 1.0",
-      "recordCountEstimate": 0,
+      "license": "CC BY-SA 4.0",
+      "recordCountEstimate": 37018,
       "release": {
         "compression": "gzip",
-        "downloadBytes": 2319855,
+        "downloadBytes": 2319013,
         "downloadURL": "https://raw.githubusercontent.com/AM-Guru/SybilSight-DataSources/main/dist/name-meanings.sqlite3.gz",
-        "installedBytes": 6529024,
+        "installedBytes": 6504448,
         "parts": [],
-        "publishedAt": "2026-11-01T11:38:12Z",
-        "releaseNotes": "Rebuilt 2026.11.01.",
+        "publishedAt": "2026-11-23T16:13:19Z",
+        "releaseNotes": "Rebuilt 2026.11.23.",
         "schemaVersion": 1,
-        "sha256": "004cdbfffbd78681d4bc01f6f8a4a502d09a6f2a55d57ac7ac2fe8101c3c729d",
-        "version": "2026.11.01"
+        "sha256": "2cfd7a9a8e637d330a2cbbb5956a7de26222fee26cfd0d4ff04f5ea8b06f5676",
+        "version": "2026.11.23"
       },
-      "sourceURL": "https://www.wikidata.org/",
-      "summary": "Meaning and origin for the 50,000 most-borne first and family names.",
+      "sourceURL": "https://en.wiktionary.org/",
+      "summary": "Meanings and origins for first names and surnames.",
       "symbolName": "character.book.closed.fill",
       "title": "Name Meanings"
     },
@@ -586,6 +586,6 @@
       "title": "Wiktionary (English)"
     }
   ],
-  "generatedAt": "2026-11-23T16:01:41Z",
+  "generatedAt": "2026-11-23T16:13:19Z",
   "manifestVersion": 1
 }

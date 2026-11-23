@@ -1,10 +1,10 @@
 {
   "compression": "gzip",
   "datasetId": "name-meanings",
-  "downloadBytes": 2319855,
+  "downloadBytes": 2319013,
   "fileName": "name-meanings.sqlite3.gz",
-  "installedBytes": 6529024,
+  "installedBytes": 6504448,
   "schemaVersion": 1,
-  "sha256": "004cdbfffbd78681d4bc01f6f8a4a502d09a6f2a55d57ac7ac2fe8101c3c729d",
-  "version": "2026.11.01"
+  "sha256": "2cfd7a9a8e637d330a2cbbb5956a7de26222fee26cfd0d4ff04f5ea8b06f5676",
+  "version": "2026.11.23"
 }

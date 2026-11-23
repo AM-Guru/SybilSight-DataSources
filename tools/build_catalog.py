@@ -86,13 +86,13 @@ DESCRIPTORS = {
     },
     "name-meanings": {
         "title": "Name Meanings",
-        "summary": "Meaning and origin for the 50,000 most-borne first and family names.",
+        "summary": "Meanings and origins for first names and surnames.",
         "category": "language",
         "symbolName": "character.book.closed.fill",
-        "attribution": "Wikidata given-name and family-name items",
-        "license": "CC0 1.0",
-        "sourceURL": "https://www.wikidata.org/",
-        "bundled": False,
+        "attribution": "English Wiktionary name entries, ranked by Wikidata bearer counts",
+        "license": "CC BY-SA 4.0",
+        "sourceURL": "https://en.wiktionary.org/",
+        "bundled": True,
     },
     "us-given-names": {
         "title": "US Given Names",
