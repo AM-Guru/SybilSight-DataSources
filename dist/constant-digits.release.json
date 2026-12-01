@@ -1,6 +1,6 @@
 {
   "datasetId": "constant-digits",
-  "version": "2026.11.01",
+  "version": "2026.12.01",
   "schemaVersion": 2,
   "compression": "gzip",
   "answersPatternDigits": 6,
@@ -10,11 +10,11 @@
       "fileName": "constant-digits.sqlite3.gz",
       "downloadBytes": 5892897,
       "installedBytes": 7077888,
-      "sha256": "dc5576ae131982969fdd98e5df4e1d71e3555eed3c1d97f2ecbb68262331ef09"
+      "sha256": "5709b5dba11084a8cdf6d9cf95ed74133d5a5aec716d13117a8e9b4a27b4bfc9"
     }
   ],
   "downloadBytes": 5892897,
   "installedBytes": 7077888,
-  "sha256": "dc5576ae131982969fdd98e5df4e1d71e3555eed3c1d97f2ecbb68262331ef09",
+  "sha256": "5709b5dba11084a8cdf6d9cf95ed74133d5a5aec716d13117a8e9b4a27b4bfc9",
   "fileName": "constant-digits.sqlite3.gz"
 }

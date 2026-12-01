@@ -1,10 +1,10 @@
 {
   "compression": "gzip",
   "datasetId": "celebrities",
-  "downloadBytes": 5770135,
+  "downloadBytes": 5767863,
   "fileName": "celebrities.sqlite3.gz",
-  "installedBytes": 13221888,
+  "installedBytes": 13189120,
   "schemaVersion": 1,
-  "sha256": "9dc552ea2e557052b29680708e1a5a59bc5afc45704cad4bee1377440e5a53ca",
-  "version": "2026.11.01"
+  "sha256": "ef86555bbaccc756f70c7d27780fa0ecc47d002d492b4b060d876129a0640609",
+  "version": "2026.12.01"
 }

@@ -1,10 +1,10 @@
 {
   "compression": "gzip",
   "datasetId": "world-leaders",
-  "downloadBytes": 125943,
+  "downloadBytes": 124494,
   "fileName": "world-leaders.sqlite3.gz",
   "installedBytes": 425984,
   "schemaVersion": 1,
-  "sha256": "40766981a3db28e218a77c8295d81dd7735ec04cdcee59b264ec6071b932301b",
-  "version": "2026.11.01"
+  "sha256": "b84ceb2ac6632d7c89f54252e08e203e0b54a4e2b4ce25b6688b3eb32a65c54d",
+  "version": "2026.12.01"
 }

@@ -1,10 +1,10 @@
 {
   "compression": "gzip",
   "datasetId": "us-zip-cities",
-  "downloadBytes": 1943415,
+  "downloadBytes": 1942961,
   "fileName": "us-zip-cities.sqlite3.gz",
   "installedBytes": 6324224,
   "schemaVersion": 1,
-  "sha256": "ee68653be95deecbe9a8a6eea331e11b09282f60cc2f60c70076b4e5bbe883a8",
-  "version": "2026.11.01"
+  "sha256": "34e61727aa3bc256ac78f59009d13e982ab6d53c6af9559f84a4eaeba4526088",
+  "version": "2026.12.01"
 }

@@ -1,10 +1,10 @@
 {
   "compression": "gzip",
   "datasetId": "birthday-almanac",
-  "downloadBytes": 35637,
+  "downloadBytes": 35638,
   "fileName": "birthday-almanac.sqlite3.gz",
   "installedBytes": 114688,
   "schemaVersion": 1,
-  "sha256": "a0fb3009003273c901a24c0bf5ffd3492ab81ac2e79f07cf1a04ec3f3cd98e21",
-  "version": "2026.11.01"
+  "sha256": "b2e68e94c7f86846c87dc760b9b5cef0f5c44dbe8617d25daa05caeca6c592ae",
+  "version": "2026.12.01"
 }
